@@ -1,0 +1,677 @@
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#BuktikanNEIRA | Hyundai Motors Indonesia</title>
+    <style>
+        .hyu-media-rail {
+            padding: 12px 0 32px;
+            background: #fff;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .hyu-media-rail *,
+        .hyu-media-rail *::before,
+        .hyu-media-rail *::after {
+            box-sizing: border-box;
+        }
+
+        .hyu-media-rail .d-none {
+            display: none !important;
+        }
+
+        .hyu-media-rail .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hyu-media-rail.neira-series .container-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .hyu-media-rail.neira-series .media-rail-container {
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            cursor: grab;
+            position: relative;
+            width: 100%;
+        }
+
+        .hyu-media-rail.neira-series .media-rail-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hyu-media-rail.neira-series .media-rail-container.is-dragging {
+            cursor: grabbing;
+        }
+
+        .hyu-media-rail.neira-series .media-rail-wrapper {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .hyu-media-rail.neira-series .media-container.video {
+            position: relative;
+            flex: 0 0 calc((100% - 60px) / 3.5);
+            height: 505px;
+            border-radius: 13px;
+            overflow: hidden;
+            background-color: #1c1c1c;
+            user-select: none;
+        }
+
+        .hyu-media-rail .media-container.video iframe.vimeo-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 510px;
+            height: 510px;
+            border: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hyu-media-rail .media-container.video[data-platform="tiktok"] iframe.vimeo-video,
+        .hyu-media-rail .media-container.video[data-platform="instagram"] iframe.vimeo-video {
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+        }
+
+        .hyu-media-rail .media-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .hyu-media-rail .media-container.video.is-playing .media-poster {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hyu-media-rail .media-title {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 46%;
+            padding: 16px;
+            background: linear-gradient(180deg, rgba(48, 48, 48, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+            color: #fff;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hyu-media-rail .media-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+            height: 46%;
+            padding: 15px;
+            background: linear-gradient(0deg, rgba(48, 48, 48, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hyu-media-rail.neira-series .episode-caption {
+            color: #fff;
+            font-family: "HyundaiMedium", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .hyu-media-rail.neira-series .is-playing .episode-caption {
+            padding-right: 40px;
+        }
+
+        .hyu-media-rail .play-pause-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.22);
+            color: #fff;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+            transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+        }
+
+        .hyu-media-rail .play-pause-btn:hover {
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hyu-media-rail .play-pause-btn.icon-play::before {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            margin: 0 auto 0 17px;
+            border-style: solid;
+            border-width: 7px 0 7px 12px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .hyu-media-rail .play-pause-btn.icon-pause {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .hyu-media-rail .media-container.video:hover .play-pause-btn.icon-pause {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hyu-media-rail .play-pause-btn.icon-pause::before,
+        .hyu-media-rail .play-pause-btn.icon-pause::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            width: 3px;
+            height: 14px;
+            background: #fff;
+        }
+
+        .hyu-media-rail .play-pause-btn.icon-pause::before {
+            left: 16px;
+        }
+
+        .hyu-media-rail .play-pause-btn.icon-pause::after {
+            left: 23px;
+        }
+
+        .hyu-media-rail .media-audio-control {
+            position: absolute;
+            right: 15px;
+            bottom: 18px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(100, 100, 100, 0.85);
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hyu-media-rail .media-audio-control svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .hyu-media-rail .media-audio-control .icon-unmuted {
+            display: block;
+        }
+
+        .hyu-media-rail .media-audio-control .icon-muted {
+            display: none;
+        }
+
+        .hyu-media-rail .media-audio-control.is-muted .icon-unmuted {
+            display: none;
+        }
+
+        .hyu-media-rail .media-audio-control.is-muted .icon-muted {
+            display: block;
+        }
+
+        @media screen and (min-width: 1280px) {
+            .hyu-media-rail.neira-series .container-wrapper {
+                max-width: 1280px;
+            }
+
+            .hyu-media-rail.neira-series .media-container.video {
+                flex-basis: calc((100% - 80px) / 4.5);
+            }
+        }
+
+        @media screen and (max-width: 767px) {
+            .hyu-media-rail.neira-series .media-rail-wrapper {
+                flex-direction: row;
+                gap: 16px;
+            }
+
+            .hyu-media-rail.neira-series .media-container.video {
+                flex: 0 0 min(280px, calc(100% - 48px));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hyu-component hyu-media-rail neira-series" data-component-name="Media Rail" data-media-per-page="4"
+        data-portrait-video-init="true">
+        <div class="media-rail">
+            <div class="container container-wrapper">
+                <div class="media-rail-container">
+                    <div class="media-rail-wrapper">
+
+                        <!-- Episode 1: YouTube Shorts 3iRuKFQc5Ik -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/3iRuKFQc5Ik">
+                            <iframe title="#BuktikanNEIRA — Episode 1" class="vimeo-video"
+                                src="https://www.youtube.com/embed/3iRuKFQc5Ik?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=3iRuKFQc5Ik&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/3iRuKFQc5Ik/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLCpRh5tzz-YHe_WADIjGXFN4eKVZQ"
+                                data-fallback="https://i.ytimg.com/vi/3iRuKFQc5Ik/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 1">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 1</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Pembuktian dimulai dari sini.</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Episode 2: YouTube Shorts L52G0yJ_50M -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/L52G0yJ_50M">
+                            <iframe title="#BuktikanNEIRA — Episode 2" class="vimeo-video"
+                                src="https://www.youtube.com/embed/L52G0yJ_50M?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=L52G0yJ_50M&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/L52G0yJ_50M/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLC88QI7MdmP1xVANkTBpRSkxpu49Q"
+                                data-fallback="https://i.ytimg.com/vi/L52G0yJ_50M/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 2">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 2</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Persiapan Aman, Perjalanan Nyaman.</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Episode 3: YouTube Shorts DrI3tEgZ2do -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/DrI3tEgZ2do">
+                            <iframe title="#BuktikanNEIRA — Episode 3" class="vimeo-video"
+                                src="https://www.youtube.com/embed/DrI3tEgZ2do?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=DrI3tEgZ2do&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/DrI3tEgZ2do/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLDhS4JcreO7kj8hhOoX8fRV5KiLGw"
+                                data-fallback="https://i.ytimg.com/vi/DrI3tEgZ2do/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 3">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 3</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Lewati Medan, Nikmati Pemandangan.</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Episode 4: YouTube Shorts iv3L9y-cVKU -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/iv3L9y-cVKU">
+                            <iframe title="#BuktikanNEIRA — Episode 4" class="vimeo-video"
+                                src="https://www.youtube.com/embed/iv3L9y-cVKU?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=iv3L9y-cVKU&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/iv3L9y-cVKU/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLDhwh9qB73HvZZzF8i80EqJMIhVwA"
+                                data-fallback="https://i.ytimg.com/vi/iv3L9y-cVKU/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 4">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 4</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Perjalanan Panjang, Tetap Menyenangkan</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Episode 5: YouTube Shorts 6KDhwmebkd8 -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/6KDhwmebkd8">
+                            <iframe title="#BuktikanNEIRA — Episode 5" class="vimeo-video"
+                                src="https://www.youtube.com/embed/6KDhwmebkd8?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=6KDhwmebkd8&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/6KDhwmebkd8/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLDyCsRWHwWXHuu8xXF166pE3nYwCQ"
+                                data-fallback="https://i.ytimg.com/vi/6KDhwmebkd8/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 5">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 5</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Menikmati Perjalanan dengan Cara Berbeda</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Episode 7: YouTube Shorts NDs4BbR18ek -->
+                        <div class="media-container video" data-video-url="https://www.youtube.com/shorts/NDs4BbR18ek">
+                            <iframe title="#BuktikanNEIRA — Episode 7" class="vimeo-video"
+                                src="https://www.youtube.com/embed/NDs4BbR18ek?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=NDs4BbR18ek&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                allowfullscreen></iframe>
+                            <img class="media-poster"
+                                src="https://i.ytimg.com/vi/NDs4BbR18ek/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLCYnXXL3T693fyKwBvUzA-TAXwdow"
+                                data-fallback="https://i.ytimg.com/vi/NDs4BbR18ek/frame0.jpg"
+                                alt="#BuktikanNEIRA — Episode 7">
+                            <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                <span class="sr-only">Play or Pause</span>
+                            </button>
+                            <div class="media-title">Episode 7</div>
+                            <div class="media-footer">
+                                <span class="episode-caption">Beda Pulau, Beda Tantangan</span>
+                            </div>
+                            <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                    </path>
+                                </svg>
+                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function parseEmbedInfo(rawUrl) {
+                if (!rawUrl) return null;
+                var ytMatch = rawUrl.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                if (ytMatch) {
+                    var ytId = ytMatch[1];
+                    return {
+                        platform: 'youtube',
+                        id: ytId,
+                        embedUrl: 'https://www.youtube.com/embed/' + ytId + '?enablejsapi=1&playsinline=1&loop=1&playlist=' + ytId + '&controls=0&rel=0&modestbranding=1'
+                    };
+                }
+                var ttMatch = rawUrl.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed\/v2\/)(\d+)/);
+                if (ttMatch) {
+                    return {
+                        platform: 'tiktok',
+                        id: ttMatch[1],
+                        embedUrl: 'https://www.tiktok.com/embed/v2/' + ttMatch[1]
+                    };
+                }
+                var igMatch = rawUrl.match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
+                if (igMatch) {
+                    return {
+                        platform: 'instagram',
+                        id: igMatch[1],
+                        embedUrl: 'https://www.instagram.com/reel/' + igMatch[1] + '/embed/'
+                    };
+                }
+                return { platform: 'custom', embedUrl: rawUrl };
+            }
+
+            function sendPlayerCommand(card, action) {
+                var frame = card.querySelector('iframe');
+                if (!frame || !frame.contentWindow) return;
+                var platform = card.getAttribute('data-platform') || 'youtube';
+                if (platform === 'youtube') {
+                    var funcMap = {
+                        play: 'playVideo',
+                        pause: 'pauseVideo',
+                        mute: 'mute',
+                        unmute: 'unMute'
+                    };
+                    var fn = funcMap[action];
+                    if (fn) {
+                        frame.contentWindow.postMessage(JSON.stringify({
+                            event: 'command',
+                            func: fn,
+                            args: []
+                        }), '*');
+                    }
+                } else if (platform === 'custom') {
+                    var vimeoMethod = action === 'play' ? 'play' : action === 'pause' ? 'pause' : 'setVolume';
+                    var vimeoVal = action === 'mute' ? 0 : action === 'unmute' ? 1 : undefined;
+                    frame.contentWindow.postMessage(JSON.stringify({
+                        method: vimeoMethod,
+                        value: vimeoVal
+                    }), '*');
+                }
+            }
+
+            function initMediaRail(root) {
+                if (!root || root.getAttribute('data-rail-ready') === 'true') return;
+                root.setAttribute('data-rail-ready', 'true');
+
+                var slides = Array.prototype.slice.call(root.querySelectorAll('.media-container.video'));
+
+                slides.forEach(function (card) {
+                    var poster = card.querySelector('.media-poster');
+                    if (poster) {
+                        poster.addEventListener('error', function () {
+                            var fb = poster.getAttribute('data-fallback');
+                            if (fb && poster.src !== fb) poster.src = fb;
+                        });
+                    }
+
+                    var rawUrl = card.getAttribute('data-video-url');
+                    var info = parseEmbedInfo(rawUrl);
+                    if (info) {
+                        card.setAttribute('data-platform', info.platform);
+                        var frame = card.querySelector('iframe');
+                        if (frame && !frame.getAttribute('src')) {
+                            frame.setAttribute('src', info.embedUrl);
+                        }
+                    }
+                });
+
+                function pauseCard(card) {
+                    if (!card.classList.contains('is-playing')) return;
+                    card.classList.remove('is-playing');
+                    var btn = card.querySelector('.play-pause-btn');
+                    var audioBtn = card.querySelector('.media-audio-control');
+                    if (btn) {
+                        btn.classList.remove('icon-pause');
+                        btn.classList.add('icon-play');
+                    }
+                    if (audioBtn) {
+                        audioBtn.classList.add('d-none');
+                    }
+                    sendPlayerCommand(card, 'pause');
+                }
+
+                function playCard(card) {
+                    slides.forEach(function (other) {
+                        if (other !== card) pauseCard(other);
+                    });
+
+                    card.classList.add('is-playing');
+                    var btn = card.querySelector('.play-pause-btn');
+                    var audioBtn = card.querySelector('.media-audio-control');
+                    if (btn) {
+                        btn.classList.remove('icon-play');
+                        btn.classList.add('icon-pause');
+                    }
+                    if (audioBtn) {
+                        audioBtn.classList.remove('d-none');
+                    }
+                    sendPlayerCommand(card, 'play');
+                }
+
+                root.addEventListener('click', function (event) {
+                    var target = event.target;
+                    if (!target || !target.closest) return;
+
+                    var playBtn = target.closest('.play-pause-btn');
+                    if (playBtn && root.contains(playBtn)) {
+                        var card = playBtn.closest('.media-container.video');
+                        if (!card) return;
+                        if (card.classList.contains('is-playing')) {
+                            pauseCard(card);
+                        } else {
+                            playCard(card);
+                        }
+                        return;
+                    }
+
+                    var audioBtn = target.closest('.media-audio-control');
+                    if (audioBtn && root.contains(audioBtn)) {
+                        var parentCard = audioBtn.closest('.media-container.video');
+                        if (!parentCard) return;
+                        var muted = audioBtn.classList.toggle('is-muted');
+                        sendPlayerCommand(parentCard, muted ? 'mute' : 'unmute');
+                    }
+                });
+            }
+
+            // Touch and trackpads scroll natively. Mouse dragging moves the same rail.
+            function initMouseDrag(rail) {
+                if (rail.hasAttribute('data-drag-ready')) return;
+                rail.setAttribute('data-drag-ready', 'true');
+                var startX = null;
+                var startScroll = 0;
+
+                rail.addEventListener('dragstart', function (event) { event.preventDefault(); });
+                rail.addEventListener('pointerdown', function (event) {
+                    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+                    startX = event.clientX;
+                    startScroll = rail.scrollLeft;
+                });
+                rail.addEventListener('pointermove', function (event) {
+                    if (startX === null || event.pointerType !== 'mouse' || event.buttons !== 1) return;
+                    var distance = event.clientX - startX;
+                    if (!rail.hasPointerCapture(event.pointerId)) {
+                        if (Math.abs(distance) < 6) return;
+                        rail.setPointerCapture(event.pointerId);
+                        rail.classList.add('is-dragging');
+                    }
+                    rail.scrollLeft = startScroll - distance;
+                });
+                function endDrag() {
+                    startX = null;
+                    rail.classList.remove('is-dragging');
+                }
+                rail.addEventListener('pointerup', endDrag);
+                rail.addEventListener('pointercancel', endDrag);
+                rail.addEventListener('lostpointercapture', endDrag);
+                rail.addEventListener('pointerleave', function (event) {
+                    if (!rail.hasPointerCapture(event.pointerId)) endDrag();
+                });
+            }
+
+            function bootAllRails() {
+                var rails = document.querySelectorAll('.hyu-media-rail');
+                for (var i = 0; i < rails.length; i++) {
+                    initMediaRail(rails[i]);
+                    if (rails[i].classList.contains('neira-series')) {
+                        initMouseDrag(rails[i].querySelector('.media-rail-container'));
+                    }
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootAllRails);
+            } else {
+                bootAllRails();
+            }
+        })();
+    </script>
+</body>
+
+</html>

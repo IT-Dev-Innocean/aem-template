@@ -1,0 +1,1038 @@
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jejak Perjalanan Kami — #BuktikanNEIRA | Hyundai Motors Indonesia</title>
+    <style>
+        .hyu-jejak-timeline {
+            padding: 40px 0 56px;
+            background: #fff;
+            color: #000;
+            font-family: "HyundaiRegular", "Hyundai Sans Head Regular", Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .hyu-jejak-timeline *,
+        .hyu-jejak-timeline *::before,
+        .hyu-jejak-timeline *::after {
+            box-sizing: border-box;
+        }
+
+        .hyu-jejak-timeline .d-none {
+            display: none !important;
+        }
+
+        .hyu-jejak-timeline .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .container-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-header {
+            text-align: center;
+            margin: 60px 0 28px;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-heading {
+            margin: 0;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-list {
+            position: relative;
+            width: 100%;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-media {
+            flex: 1 1 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 28px 24px 28px 0;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-text {
+            flex: 1 1 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 28px 0 28px 24px;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-media {
+            justify-content: flex-start;
+            padding: 28px 0 28px 24px;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-text {
+            justify-content: flex-end;
+            padding: 28px 24px 28px 0;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-axis {
+            flex: 0 0 56px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-axis::before,
+        .hyu-jejak-timeline.neira-jejak .jejak-axis::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            background: #e4dcd3;
+            transform: translateX(-50%);
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-axis::before {
+            top: 0;
+            bottom: 50%;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-axis::after {
+            top: 50%;
+            bottom: 0;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item:first-child .jejak-axis::before {
+            display: none;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item:last-child .jejak-axis::after {
+            display: none;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-dot {
+            position: relative;
+            z-index: 1;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #002c5f;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 1px #e4dcd3;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item.is-playing .jejak-dot {
+            background: #00aad2;
+            box-shadow: 0 0 0 5px rgba(0, 170, 210, 0.22);
+            transform: scale(1.12);
+        }
+
+        .hyu-jejak-timeline.neira-jejak .media-container.video,
+        .hyu-jejak-timeline.neira-jejak .media-container.image {
+            position: relative;
+            width: 405px;
+            max-width: 100%;
+            aspect-ratio: 9 / 16;
+            height: auto;
+            border-radius: 13px;
+            overflow: hidden;
+            background-color: #1c1c1c;
+            box-shadow: 0 12px 32px rgba(0, 44, 95, 0.1);
+            user-select: none;
+        }
+
+        .hyu-jejak-timeline .media-container.video iframe.vimeo-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 180%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            border: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hyu-jejak-timeline .media-container.video[data-platform="tiktok"] iframe.vimeo-video,
+        .hyu-jejak-timeline .media-container.video[data-platform="instagram"] iframe.vimeo-video {
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+        }
+
+        .hyu-jejak-timeline .media-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .hyu-jejak-timeline .media-container.video.is-playing .media-poster {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hyu-jejak-timeline .media-title {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 46%;
+            padding: 16px;
+            background: linear-gradient(180deg, rgba(48, 48, 48, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+            color: #fff;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hyu-jejak-timeline .media-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+            height: 46%;
+            padding: 15px;
+            background: linear-gradient(0deg, rgba(48, 48, 48, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .episode-caption {
+            color: #fff;
+            font-family: "HyundaiMedium", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .is-playing .episode-caption {
+            padding-right: 40px;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.22);
+            color: #fff;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+            transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn:hover {
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hyu-jejak-timeline .play-pause-btn.icon-play::before {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            margin: 0 auto 0 17px;
+            border-style: solid;
+            border-width: 7px 0 7px 12px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn.icon-pause {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .hyu-jejak-timeline .media-container.video:hover .play-pause-btn.icon-pause {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn.icon-pause::before,
+        .hyu-jejak-timeline .play-pause-btn.icon-pause::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            width: 3px;
+            height: 14px;
+            background: #fff;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn.icon-pause::before {
+            left: 16px;
+        }
+
+        .hyu-jejak-timeline .play-pause-btn.icon-pause::after {
+            left: 23px;
+        }
+
+        .hyu-jejak-timeline .media-audio-control {
+            position: absolute;
+            right: 15px;
+            bottom: 18px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(100, 100, 100, 0.85);
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hyu-jejak-timeline .media-audio-control svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .hyu-jejak-timeline .media-audio-control .icon-unmuted {
+            display: block;
+        }
+
+        .hyu-jejak-timeline .media-audio-control .icon-muted {
+            display: none;
+        }
+
+        .hyu-jejak-timeline .media-audio-control.is-muted .icon-unmuted {
+            display: none;
+        }
+
+        .hyu-jejak-timeline .media-audio-control.is-muted .icon-muted {
+            display: block;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-content {
+            width: 100%;
+            max-width: 100%;
+            text-align: left;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-accent {
+            width: 32px;
+            height: 2px;
+            margin-bottom: 14px;
+            background: #002c5f;
+            transition: background-color 0.25s ease, width 0.25s ease;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-item.is-playing .jejak-accent {
+            width: 48px;
+            background: #00aad2;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-title {
+            margin: 0 0 14px;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: #000;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-desc {
+            margin: 0;
+            font-family: "HyundaiRegular", "Hyundai Sans Head Regular", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-desc+.jejak-desc {
+            margin-top: 14px;
+        }
+
+        .hyu-jejak-timeline.neira-jejak .jejak-closing {
+            max-width: 720px;
+            margin: 36px auto 0;
+            text-align: center;
+            font-family: "HyundaiMedium", "Hyundai Sans Head Medium", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.65;
+            color: #000;
+        }
+
+        @media screen and (max-width: 960px) and (min-width: 768px) {
+            .hyu-jejak-timeline.neira-jejak .jejak-axis {
+                flex: 0 0 40px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-media,
+            .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-text {
+                padding: 24px 16px 24px 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-text,
+            .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-media {
+                padding: 24px 0 24px 16px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-title {
+                font-size: 20px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-desc {
+                font-size: 15px;
+            }
+        }
+
+        @media screen and (max-width: 767px) {
+            .hyu-jejak-timeline {
+                padding: 32px 0 44px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-header {
+                margin: 32px 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-heading {
+                font-size: 28px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-item,
+            .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) {
+                flex-direction: column;
+                align-items: center;
+                padding: 32px 0;
+                border-bottom: 1px solid #e4dcd3;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-item:first-child {
+                padding-top: 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-item:last-child {
+                padding-bottom: 0;
+                border-bottom: 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-axis {
+                display: none;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-media,
+            .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-media {
+                flex: none;
+                width: 100%;
+                justify-content: center;
+                padding: 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-text,
+            .hyu-jejak-timeline.neira-jejak .jejak-item:nth-child(even) .jejak-text {
+                flex: none;
+                width: 100%;
+                justify-content: center;
+                padding: 20px 0 0;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .media-container.video,
+            .hyu-jejak-timeline.neira-jejak .media-container.image {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-content {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-title {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-desc {
+                font-size: 15px;
+                line-height: 1.65;
+            }
+
+            .hyu-jejak-timeline.neira-jejak .jejak-closing {
+                margin-top: 36px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hyu-component hyu-jejak-timeline neira-jejak" data-component-name="Jejak Perjalanan NEIRA"
+        data-portrait-video-init="true">
+        <div class="jejak-section">
+            <div class="container container-wrapper">
+
+                <!-- Header Section -->
+                <div class="jejak-header">
+                    <div class="jejak-heading">Jejak Perjalanan Kami</div>
+                </div>
+
+                <div class="jejak-list">
+
+                    <!-- Item: Bandung - 1 Desember 2026 (Episode 7) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container video"
+                                data-video-url="https://www.youtube.com/shorts/NDs4BbR18ek">
+                                <iframe title="#BuktikanNEIRA — Episode 7" class="vimeo-video"
+                                    src="https://www.youtube.com/embed/NDs4BbR18ek?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=NDs4BbR18ek&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowfullscreen></iframe>
+                                <img class="media-poster" src="https://i.ytimg.com/vi/NDs4BbR18ek/sardefault.jpg"
+                                    data-fallback="https://i.ytimg.com/vi/NDs4BbR18ek/frame0.jpg"
+                                    alt="#BuktikanNEIRA — Bandung">
+                                <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                    <span class="sr-only">Play or Pause</span>
+                                </button>
+                                <div class="media-title">Episode 07</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Beda Pulau, Beda Tantangan</span>
+                                </div>
+                                <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                    <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                        </path>
+                                    </svg>
+                                    <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Bandung - 1 Desember 2026</div>
+                                <div class="jejak-desc">Bandung menyambut NEIRA dengan dinamika kota yang ramai dengan
+                                    beragam aktivitas. Setibanya di kota ini, tim menghabiskan waktu dengan menyusuri
+                                    kawasan Braga yang ramai dengan kendaraan dan pejalan kaki. Di tengah area parkir
+                                    yang cukup terbatas, Alma memanfaatkan fitur Parking Distance Warning untuk
+                                    membantunya memarkir Hyundai NEIRA dengan lebih mudah. Setelah puas menjelajahi
+                                    Braga, Adry dan Alma menggunakan Bluelink untuk menemukan kembali lokasi parkir
+                                    mobil sebelum melanjutkan perjalanan menuju kota berikutnya.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Jakarta - 26 November 2026 -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container image">
+                                <img class="media-poster"
+                                    src="https://www.hyundai.com/content/dam/hyundai/id/id/images/find-a-car/pip/neira/08-neira-jakarta.jpg"
+                                    alt="#BuktikanNEIRA — Jakarta">
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Jakarta - 26 November 2026</div>
+                                <div class="jejak-desc">Setelah menjelajahi berbagai kota dan melewati beragam
+                                    pengalaman di Pulau Sumatra, perjalanan Buktikan, Neira! kini berlanjut ke Pulau
+                                    Jawa. Sebelum memulai petualangan berikutnya, Adry, Timo, Jibran, dan Alma
+                                    menyempatkan diri mengunjungi Hyundai N Brand Experience Center di Jakarta untuk
+                                    berbagi cerita tentang perjalanan, keseruan, hingga tantangan yang mereka alami
+                                    bersama Hyundai NEIRA kepada rekan-rekan media.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Palembang, 24-25 November 2026 (Episode 6) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container image">
+                                <img class="media-poster"
+                                    src="https://www.hyundai.com/content/dam/hyundai/id/id/images/find-a-car/pip/neira/06-cover-palembang.jpg"
+                                    alt="#BuktikanNEIRA — Palembang">
+                                <div class="media-title">Episode 06</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Melintasi Sumatra, Menikmati Setiap Perjalanan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Palembang, 24-25 November 2026</div>
+                                <div class="jejak-desc">Setelah menempuh lebih dari 2.000 km melintasi Pulau Sumatra,
+                                    perjalanan eksplorasi Hyundai NEIRA kini memasuki penghujung akhir Sumatra. Beragam
+                                    pengalaman dan cerita berkesan telah dilalui Adry, Timo, Jibran, dan Alma bersama
+                                    Hyundai NEIRA. Setibanya di Palembang, tim menyempatkan diri singgah di Hyundai
+                                    Soetta untuk mengisi daya baterai sekaligus beristirahat sejenak sebelum melanjutkan
+                                    eksplorasi melintasi pulau Jawa.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Bukittinggi - 21 November 2026 (Episode 5) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container video"
+                                data-video-url="https://www.youtube.com/shorts/6KDhwmebkd8">
+                                <iframe title="#BuktikanNEIRA — Episode 5" class="vimeo-video"
+                                    src="https://www.youtube.com/embed/6KDhwmebkd8?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=6KDhwmebkd8&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowfullscreen></iframe>
+                                <img class="media-poster" src="https://i.ytimg.com/vi/6KDhwmebkd8/sardefault.jpg"
+                                    data-fallback="https://i.ytimg.com/vi/6KDhwmebkd8/frame0.jpg"
+                                    alt="#BuktikanNEIRA — Bukittinggi">
+                                <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                    <span class="sr-only">Play or Pause</span>
+                                </button>
+                                <div class="media-title">Episode 05</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Menikmati Perjalanan dengan Cara Berbeda</span>
+                                </div>
+                                <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                    <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                        </path>
+                                    </svg>
+                                    <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Bukittinggi - 21 November 2026</div>
+                                <div class="jejak-desc">Perjalanan Hyundai NEIRA kini tiba di Bukittinggi, setelah
+                                    melewati beragam medan sepanjang ekspedisi. Tim menyempatkan diri menikmati
+                                    keindahan kota dengan mengunjungi Rumah Gadang Sungai Beringin, melintasi Kelok 9,
+                                    hingga mencicipi kuliner khas Bukittinggi. Perjalanan kemudian berlanjut menuju
+                                    Jambi dengan Jibran mengambil alih kemudi dari Adry. Sementara itu, Adry bisa
+                                    melepas lelah di Captain Seat yang nyaman sambil menikmati camilan di Seatback
+                                    Table sebelum kembali melanjutkan petualangan.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Pangururan, Samosir - 20 November 2026 (Episode 4) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container video"
+                                data-video-url="https://www.youtube.com/shorts/iv3L9y-cVKU">
+                                <iframe title="#BuktikanNEIRA — Episode 4" class="vimeo-video"
+                                    src="https://www.youtube.com/embed/iv3L9y-cVKU?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=iv3L9y-cVKU&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowfullscreen></iframe>
+                                <img class="media-poster" src="https://i.ytimg.com/vi/iv3L9y-cVKU/sardefault.jpg"
+                                    data-fallback="https://i.ytimg.com/vi/iv3L9y-cVKU/frame0.jpg"
+                                    alt="#BuktikanNEIRA — Pangururan, Samosir">
+                                <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                    <span class="sr-only">Play or Pause</span>
+                                </button>
+                                <div class="media-title">Episode 04</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Perjalanan Panjang, Tetap Menyenangkan.</span>
+                                </div>
+                                <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                    <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                        </path>
+                                    </svg>
+                                    <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Pangururan, Samosir - 20 November 2026</div>
+                                <div class="jejak-desc">Dalam perjalanan menjelajahi Pangururan, tim menyempatkan diri
+                                    beristirahat sambil menikmati keindahan alam dan secangkir kopi lokal. Untuk
+                                    melengkapi momen tersebut, tim memanfaatkan fitur Outdoor V2L untuk menyalakan
+                                    perangkat elektronik, sehingga bisa menikmati waktu santai di tengah alam tanpa
+                                    perlu mencari sumber listrik.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Bukit Burung, Samosir - 19 November 2026 (Episode 3) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container image">
+                                <img class="media-poster"
+                                    src="https://www.hyundai.com/content/dam/hyundai/id/id/images/find-a-car/pip/neira/03-cover-medan.jpg"
+                                    alt="#BuktikanNEIRA — Bukit Burung, Samosir">
+                                <div class="media-title">Episode 03</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Lewati Medan, Nikmati Pemandangan.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Bukit Burung, Samosir - 19 November 2026</div>
+                                <div class="jejak-desc">Perjalanan menuju Samosir menjadi pengalaman tersendiri bagi tim
+                                    Hyundai NEIRA. Setelah menyeberangi Danau Toba dengan ferry, tim menyempatkan diri
+                                    mengenal warisan budaya di Kampung Ulos sebelum melanjutkan perjalanan ke Bukit
+                                    Burung. Berbekal ground clearance yang tinggi, Hyundai NEIRA membantu tim melewati
+                                    jalan berbatu dan permukaan yang tidak rata.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Medan - 18 November 2026 (Episode 2) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container video"
+                                data-video-url="https://www.youtube.com/shorts/L52G0yJ_50M">
+                                <iframe title="#BuktikanNEIRA — Episode 2" class="vimeo-video"
+                                    src="https://www.youtube.com/embed/L52G0yJ_50M?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=L52G0yJ_50M&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowfullscreen></iframe>
+                                <img class="media-poster" src="https://i.ytimg.com/vi/L52G0yJ_50M/sardefault.jpg"
+                                    data-fallback="https://i.ytimg.com/vi/L52G0yJ_50M/frame0.jpg"
+                                    alt="#BuktikanNEIRA — Medan">
+                                <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                    <span class="sr-only">Play or Pause</span>
+                                </button>
+                                <div class="media-title">Episode 02</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Persiapan Aman, Perjalanan Nyaman</span>
+                                </div>
+                                <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                    <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                        </path>
+                                    </svg>
+                                    <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Medan - 18 November 2026</div>
+                                <div class="jejak-desc">Setiap kota punya cerita, begitu pula Medan. Kali ini, Hyundai
+                                    NEIRA diajak mengenal lebih dekat pesona Kesawan, kawasan kota tua bersejarah di
+                                    Medan. Pengalaman semakin berkesan lewat cita rasa kuliner khas Medan, sebelum
+                                    perjalanan singgah sejenak di Hyundai Yos Sudarso untuk kemudian melanjutkan
+                                    petualangan ke kota berikutnya.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Lhokseumawe - 17 November 2026 -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container image">
+                                <img class="media-poster"
+                                    src="https://www.hyundai.com/content/dam/hyundai/id/id/images/find-a-car/pip/neira/02-neira-lhokseumawe.jpeg"
+                                    alt="#BuktikanNEIRA — Lhokseumawe">
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Lhokseumawe - 17 November 2026</div>
+                                <div class="jejak-desc">Perjalanan panjang menuju Lhokseumawe terasa lebih santai. Duduk
+                                    nyaman tanpa cepat pegal, menikmati pemandangan lewat sunroof, dan mendengarkan
+                                    musik favorit sepanjang jalan. Bersama Hyundai NEIRA, perjalanan jauh jadi momen
+                                    yang bisa dinikmati, bukan sekadar mengejar destinasi.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item: Banda Aceh - 16 November 2026 (Episode 1) -->
+                    <div class="jejak-item">
+                        <div class="jejak-media">
+                            <div class="media-container video"
+                                data-video-url="https://www.youtube.com/shorts/3iRuKFQc5Ik">
+                                <iframe title="#BuktikanNEIRA — Episode 1" class="vimeo-video"
+                                    src="https://www.youtube.com/embed/3iRuKFQc5Ik?enablejsapi=1&amp;playsinline=1&amp;loop=1&amp;playlist=3iRuKFQc5Ik&amp;controls=0&amp;rel=0&amp;modestbranding=1"
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"
+                                    allowfullscreen></iframe>
+                                <img class="media-poster"
+                                    src="https://i.ytimg.com/vi/3iRuKFQc5Ik/sardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&amp;rs=AOn4CLCpRh5tzz-YHe_WADIjGXFN4eKVZQ"
+                                    data-fallback="https://i.ytimg.com/vi/3iRuKFQc5Ik/frame0.jpg"
+                                    alt="#BuktikanNEIRA — Banda Aceh">
+                                <button type="button" class="play-pause-btn icon-play" aria-label="Play or Pause">
+                                    <span class="sr-only">Play or Pause</span>
+                                </button>
+                                <div class="media-title">Episode 01</div>
+                                <div class="media-footer">
+                                    <span class="episode-caption">Pembuktian dimulai dari sini.</span>
+                                </div>
+                                <button type="button" class="media-audio-control d-none" aria-label="Mute or Unmute">
+                                    <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z">
+                                        </path>
+                                    </svg>
+                                    <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="jejak-axis">
+                            <span class="jejak-dot"></span>
+                        </div>
+                        <div class="jejak-text">
+                            <div class="jejak-content">
+                                <div class="jejak-title">Banda Aceh - 16 November 2026</div>
+                                <div class="jejak-desc">Perjalanan Buktikan, NEIRA! dimulai dari titik nol di Banda
+                                    Aceh. Bersama Adry, Alma, Jibran, dan Timotius, Hyundai NEIRA siap menempuh
+                                    ekspedisi panjang dengan dukungan bagasi lapang, kabin luas, serta kemudahan
+                                    Bluelink untuk memastikan kendaraan selalu siap.</div>
+                                <div class="jejak-desc">Selama di Banda Aceh, tim juga mengunjungi Masjid Raya
+                                    Baiturrahman dan Museum Tsunami untuk mengenal sejarah dan cerita kota Banda Aceh.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function parseEmbedInfo(rawUrl) {
+                if (!rawUrl) return null;
+                var ytMatch = rawUrl.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                if (ytMatch) {
+                    var ytId = ytMatch[1];
+                    return {
+                        platform: 'youtube',
+                        id: ytId,
+                        embedUrl: 'https://www.youtube.com/embed/' + ytId + '?enablejsapi=1&playsinline=1&loop=1&playlist=' + ytId + '&controls=0&rel=0&modestbranding=1'
+                    };
+                }
+                var ttMatch = rawUrl.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed\/v2\/)(\d+)/);
+                if (ttMatch) {
+                    return {
+                        platform: 'tiktok',
+                        id: ttMatch[1],
+                        embedUrl: 'https://www.tiktok.com/embed/v2/' + ttMatch[1]
+                    };
+                }
+                var igMatch = rawUrl.match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
+                if (igMatch) {
+                    return {
+                        platform: 'instagram',
+                        id: igMatch[1],
+                        embedUrl: 'https://www.instagram.com/reel/' + igMatch[1] + '/embed/'
+                    };
+                }
+                return { platform: 'custom', embedUrl: rawUrl };
+            }
+
+            function sendPlayerCommand(card, action) {
+                var frame = card.querySelector('iframe');
+                if (!frame || !frame.contentWindow) return;
+                var platform = card.getAttribute('data-platform') || 'youtube';
+                if (platform === 'youtube') {
+                    var funcMap = {
+                        play: 'playVideo',
+                        pause: 'pauseVideo',
+                        mute: 'mute',
+                        unmute: 'unMute'
+                    };
+                    var fn = funcMap[action];
+                    if (fn) {
+                        frame.contentWindow.postMessage(JSON.stringify({
+                            event: 'command',
+                            func: fn,
+                            args: []
+                        }), '*');
+                    }
+                } else if (platform === 'custom') {
+                    var vimeoMethod = action === 'play' ? 'play' : action === 'pause' ? 'pause' : 'setVolume';
+                    var vimeoVal = action === 'mute' ? 0 : action === 'unmute' ? 1 : undefined;
+                    frame.contentWindow.postMessage(JSON.stringify({
+                        method: vimeoMethod,
+                        value: vimeoVal
+                    }), '*');
+                }
+            }
+
+            function initJejakTimeline(root) {
+                if (!root || root.getAttribute('data-jejak-ready') === 'true') return;
+                root.setAttribute('data-jejak-ready', 'true');
+
+                var slides = Array.prototype.slice.call(root.querySelectorAll('.media-container.video'));
+
+                slides.forEach(function (card) {
+                    var poster = card.querySelector('.media-poster');
+                    if (poster) {
+                        poster.addEventListener('error', function () {
+                            var fb = poster.getAttribute('data-fallback');
+                            if (fb && poster.src !== fb) poster.src = fb;
+                        });
+                    }
+
+                    var rawUrl = card.getAttribute('data-video-url');
+                    var info = parseEmbedInfo(rawUrl);
+                    if (info) {
+                        card.setAttribute('data-platform', info.platform);
+                        var frame = card.querySelector('iframe');
+                        if (frame && !frame.getAttribute('src')) {
+                            frame.setAttribute('src', info.embedUrl);
+                        }
+                    }
+                });
+
+                function pauseCard(card) {
+                    if (!card.classList.contains('is-playing')) return;
+                    card.classList.remove('is-playing');
+                    var item = card.closest('.jejak-item');
+                    if (item) item.classList.remove('is-playing');
+                    var btn = card.querySelector('.play-pause-btn');
+                    var audioBtn = card.querySelector('.media-audio-control');
+                    if (btn) {
+                        btn.classList.remove('icon-pause');
+                        btn.classList.add('icon-play');
+                    }
+                    if (audioBtn) {
+                        audioBtn.classList.add('d-none');
+                    }
+                    sendPlayerCommand(card, 'pause');
+                }
+
+                function playCard(card) {
+                    slides.forEach(function (other) {
+                        if (other !== card) pauseCard(other);
+                    });
+
+                    card.classList.add('is-playing');
+                    var item = card.closest('.jejak-item');
+                    if (item) item.classList.add('is-playing');
+                    var btn = card.querySelector('.play-pause-btn');
+                    var audioBtn = card.querySelector('.media-audio-control');
+                    if (btn) {
+                        btn.classList.remove('icon-play');
+                        btn.classList.add('icon-pause');
+                    }
+                    if (audioBtn) {
+                        audioBtn.classList.remove('d-none');
+                    }
+                    sendPlayerCommand(card, 'play');
+                }
+
+                root.addEventListener('click', function (event) {
+                    var target = event.target;
+                    if (!target || !target.closest) return;
+
+                    var playBtn = target.closest('.play-pause-btn');
+                    if (playBtn && root.contains(playBtn)) {
+                        var card = playBtn.closest('.media-container.video');
+                        if (!card) return;
+                        if (card.classList.contains('is-playing')) {
+                            pauseCard(card);
+                        } else {
+                            playCard(card);
+                        }
+                        return;
+                    }
+
+                    var audioBtn = target.closest('.media-audio-control');
+                    if (audioBtn && root.contains(audioBtn)) {
+                        var parentCard = audioBtn.closest('.media-container.video');
+                        if (!parentCard) return;
+                        var muted = audioBtn.classList.toggle('is-muted');
+                        sendPlayerCommand(parentCard, muted ? 'mute' : 'unmute');
+                    }
+                });
+            }
+
+            function bootAllTimelines() {
+                var sections = document.querySelectorAll('.hyu-jejak-timeline');
+                for (var i = 0; i < sections.length; i++) {
+                    initJejakTimeline(sections[i]);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootAllTimelines);
+            } else {
+                bootAllTimelines();
+            }
+        })();
+    </script>
+</body>
+
+</html>
